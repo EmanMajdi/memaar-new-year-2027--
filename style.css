@@ -1,0 +1,74 @@
+:root{color-scheme:dark;--ivory:#f2ecdf;--gold:#c6a877;--red:#b8282f;--wine:#4d0a16;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{overflow:hidden;font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 30% 20%,#ff8a7a14,#0000 45%,#12000399),url(assets/emboss.webp) center/calc(46px*var(--s,1)) calc(68px*var(--s,1)) #701620;position:relative}
+#stage{position:absolute;left:50%;top:50%;width:360px;height:640px;margin:-320px 0 0 -180px}
+#env{position:absolute;left:20px;top:95px;width:320px;height:427px;perspective:1100px;cursor:pointer;filter:drop-shadow(0 24px 24px #000c)}
+.part,.rib,.face,.cardclip{position:absolute;inset:0}
+.back,.inside{background:url(assets/emboss.webp) 0 0/46px 68px}
+.back{border-radius:12px;box-shadow:inset 0 0 60px #000b}
+.pocket,.front{background-color:#151113;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"),linear-gradient(150deg,#2a2427,#0d0b0c 70%)}
+.pocket{clip-path:polygon(0 38%,50% 66%,100% 38%,100% 100%,0 100%);border-radius:12px;z-index:3}
+.flap{bottom:auto;height:290px;transform-origin:top;transform-style:preserve-3d;z-index:4;filter:drop-shadow(0 6px 5px #000a)}
+.face{backface-visibility:hidden;clip-path:polygon(0 0,100% 0,100% 62%,54% 98%,50% 100%,46% 98%,0 62%)}
+.inside{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,100% 38%,54% 2%,50% 0,46% 2%,0 38%)}
+.cardclip{z-index:2;clip-path:inset(-600px -40px -105px -40px)}
+.card{position:absolute;left:15px;top:175px;width:290px;height:420px;padding:28px 22px;text-align:center;color:#211b1d;background:var(--ivory) linear-gradient(140deg,#fffaf0,#e9e1d1);box-shadow:0 14px 34px #0009;visibility:hidden}
+.card::after{content:"";position:absolute;inset:11px;border:1px solid var(--gold)}
+.card img{width:66px}
+h1{font-size:21px;font-weight:600;letter-spacing:.08em;line-height:1.3;margin:12px 0 10px}
+p{font-size:12.5px;line-height:1.35;margin-bottom:6px}
+h2{font-size:13px;letter-spacing:.32em;margin-top:13px}
+em{display:block;font-size:13px;color:var(--red)}
+strong{display:block;font-size:22px;font-weight:500;letter-spacing:.3em;color:var(--red);margin-top:6px}
+.rib{width:100%;height:100%;z-index:5;pointer-events:none}
+.right img{position:absolute;inset:0;width:100%;height:100%}
+.right .seal{inset:auto;left:104px;top:170px;width:112px;height:112px;filter:drop-shadow(3px 7px 6px #000a)}
+button{background:none;border:0;color:var(--ivory);font:500 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;cursor:pointer;padding:12px}
+button:focus-visible,#env:focus-visible{outline:1px solid var(--gold)}
+#open,#replay{position:absolute;left:0;right:0;bottom:35px}
+#open{animation:breathe 2.6s ease-in-out infinite}
+#replay{visibility:hidden;bottom:8px}
+#sound{position:fixed;right:8px;top:calc(8px + env(safe-area-inset-top,0px));font-size:11px;z-index:9}
+#loader{position:fixed;inset:0;display:grid;place-items:center;background:#090708;color:var(--gold);letter-spacing:.4em;z-index:20;transition:opacity .8s}
+#dust i{position:absolute;width:2px;height:2px;border-radius:2px;background:var(--gold);opacity:.35;animation:float 14s linear infinite alternate}
+@keyframes breathe{50%{opacity:.45}}
+@keyframes float{to{transform:translate(18px,-60px)}}
+
+html,body{height:auto;min-height:100%}
+body{overflow:visible;background:#f0e9dc}
+html.locked,html.locked body{overflow:hidden;height:100%}
+.pat{background:radial-gradient(ellipse at 30% 20%,#ff8a7a14,#0000 45%,#12000399),url(assets/emboss.webp) center/46px 68px #701620}
+#intro{position:fixed;inset:0;z-index:5;overflow:hidden}
+#intro.pat{background-size:auto,calc(46px*var(--s,1)) calc(68px*var(--s,1))}
+#fly{position:fixed;left:0;top:0;z-index:8;visibility:visible}
+#sound{background:#150c0ecc;border-radius:20px;padding:7px 12px}
+section,footer{position:relative;min-height:100vh;min-height:100svh;padding:88px max(24px,calc(50% - 520px));overflow:hidden}
+.dark{background:#100c0d;color:var(--ivory)}
+.ivory,.hero{background:#f0e9dc;color:#211b1d}
+.wine{color:var(--ivory)}
+.center,.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+section h2{font-size:clamp(40px,7vw,76px);font-weight:500;line-height:1.05;letter-spacing:0;margin:8px 0 22px}
+section p{font-size:clamp(18px,2vw,22px);line-height:1.5;max-width:34em}
+section .kicker{font-size:13px;letter-spacing:.34em;color:var(--gold)}
+.hero .kicker,.journey .kicker{color:var(--red)}
+.arch{width:min(62vw,270px);height:36vh;min-height:220px;border-radius:999px 999px 0 0;display:grid;place-items:center;box-shadow:0 24px 40px #3b0a1244;margin-bottom:28px}
+.arch img{width:46%;filter:drop-shadow(3px 8px 8px #0008)}
+.year{font-size:clamp(96px,24vw,220px);font-weight:500;line-height:.9;letter-spacing:.04em;margin:8px 0 12px;color:var(--wine)}
+.cue{position:absolute;bottom:22px;font-size:11px;letter-spacing:.4em}
+.photo{display:grid;place-items:center;aspect-ratio:4/5;background:linear-gradient(155deg,#5a1a24,#171012);outline:1px solid #c6a87788;outline-offset:-12px;overflow:hidden}
+.photo span{font-size:11px;letter-spacing:.24em;color:#f2ecdfaa;text-align:center;padding:20px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.split{display:grid;gap:48px;align-content:center}
+.story{display:grid;gap:22px;margin-top:40px;align-items:center}
+blockquote{font-size:clamp(26px,3.5vw,38px);font-style:italic;line-height:1.3}
+.gallery{display:grid;gap:34px 24px;margin-top:24px}
+figcaption{display:flex;gap:14px;align-items:baseline;padding-top:12px}
+figcaption h3{font-size:28px;font-weight:500}
+.mark{width:120px;margin-bottom:24px}
+footer h3{letter-spacing:.36em;font-weight:600}
+footer em{font-size:24px}
+#replay{position:static;visibility:visible;color:var(--red);margin-top:44px}
+@media(min-width:760px){.split,.story{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.story.flip .photo{order:2}.proj:nth-child(even){margin-top:70px}}
+#intro.pat{background:radial-gradient(ellipse 75% 48% at 50% 45%,#3b1019 0%,#14080b 55%,#030405 100%),#030405}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

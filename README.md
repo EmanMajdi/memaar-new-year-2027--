@@ -1,1 +1,8 @@
-# memaar-new-year-2027--
+# Memaar Heights New Year 2027 invitation
+Preview: unzip, open index.html (internet needed for GSAP and the font).
+Publish: drag the folder onto app.netlify.com/drop, or upload it to GitHub Pages or your company hosting.
+Edit text: inside <article class="card"> in index.html.
+Replace images: keep the same file names in assets/ (logo.png, seal.webp, ribbon-*.webp; ribbon layers are all 720x960).
+Colors: the variables at the top of style.css.
+Music: generated in script.js. For your own track, play an <audio> element inside audio().
+Website: sections are inside <div id="site"> in index.html. To add a photo, put <img src="assets/your-photo.jpg" alt=""> in place of the <span> inside a .photo box.
